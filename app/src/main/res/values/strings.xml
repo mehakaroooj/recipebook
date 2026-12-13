@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RecipeBook</string>
+    <string name="tagline">Cook. Save. Share.</string>
+    <string name="login">Login</string>
+    <string name="register">Register</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="name">Full Name</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="new_password">New Password</string>
+    <string name="send_link">Send Recovery Link</string>
+    <string name="reset_password">Reset Password</string>
+    <string name="create_account">Create Account</string>
+    <string name="dashboard">Dashboard</string>
+    <string name="profile">Profile</string>
+    <string name="logout">Logout</string>
+    <string name="recipes">Recipes</string>
+    <string name="categories">Categories</string>
+    <string name="favorites">Favorites</string>
+    <string name="shopping_list">Shopping List</string>
+    <string name="meal_planner">Meal Planner</string>
+    <string name="no_account">Don\'t have an account?</string>
+    <string name="forgot_hint">Enter your email and we\'ll send you a recovery link.</string>
+</resources>
