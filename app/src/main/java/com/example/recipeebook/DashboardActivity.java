@@ -14,7 +14,8 @@ public class DashboardActivity extends AppCompatActivity {
 
         ((TextView) findViewById(R.id.tvWelcome)).setText("Welcome, " + Session.name + "!");
 
-        findViewById(R.id.cardRecipes).setOnClickListener(v -> toast("Recipes"));
+        findViewById(R.id.cardRecipes).setOnClickListener(v ->
+                startActivity(new Intent(this, RecipesActivity.class)));
         findViewById(R.id.cardCategories).setOnClickListener(v -> toast("Categories"));
         findViewById(R.id.cardFavorites).setOnClickListener(v -> toast("Favorites"));
         findViewById(R.id.cardShopping).setOnClickListener(v -> toast("Shopping List"));

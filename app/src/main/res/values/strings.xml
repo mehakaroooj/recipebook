@@ -23,4 +23,7 @@
     <string name="meal_planner">Meal Planner</string>
     <string name="no_account">Don\'t have an account?</string>
     <string name="forgot_hint">Enter your email and we\'ll send you a recovery link.</string>
+
+    <string name="nav_open">Open drawer</string>
+    <string name="nav_close">Close drawer</string>
 </resources>
