@@ -64,6 +64,8 @@ public class RecipesActivity extends AppCompatActivity {
                 tabs.getTabAt(0).select();
             } else if (id == R.id.nav_favorites) {
                 tabs.getTabAt(1).select();
+            } else if (id == R.id.nav_browser) {
+                startActivity(new Intent(this, WebActivity.class));
             } else if (id == R.id.nav_profile) {
                 startActivity(new Intent(this, ProfileActivity.class));
             } else if (id == R.id.nav_logout) {
@@ -135,6 +137,18 @@ public class RecipesActivity extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
+        if (id == R.id.action_sync) {
+            Toast.makeText(this, "Syncing...", Toast.LENGTH_SHORT).show();
+            ApiSync.sync(this, (added, error) -> {
+                if (error != null) {
+                    Toast.makeText(this, error + ". Showing saved recipes.", Toast.LENGTH_LONG).show();
+                } else {
+                    loadData();
+                    Toast.makeText(this, added + " recipes synced from TheMealDB", Toast.LENGTH_LONG).show();
+                }
+            });
+            return true;
+        }
         if (id == R.id.action_refresh) {
             loadData();
             Toast.makeText(this, "List refreshed", Toast.LENGTH_SHORT).show();

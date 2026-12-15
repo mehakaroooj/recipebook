@@ -83,4 +83,21 @@ public class RecipeDb extends SQLiteOpenHelper {
     public void delete(int id) {
         getWritableDatabase().delete("recipes", "id=?", new String[]{String.valueOf(id)});
     }
+    public int count() {
+        Cursor c = getReadableDatabase().rawQuery("SELECT COUNT(*) FROM recipes", null);
+        c.moveToFirst();
+        int n = c.getInt(0);
+        c.close();
+        return n;
+    }
+
+    public void insertOnline(String title, String category, String time, String desc) {
+        ContentValues v = new ContentValues();
+        v.put("title", title);
+        v.put("category", category);
+        v.put("time", time);
+        v.put("description", desc);
+        v.put("favorite", 0);
+        getWritableDatabase().insert("recipes", null, v);
+    }
 }

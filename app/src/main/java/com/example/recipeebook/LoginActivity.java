@@ -1,13 +1,16 @@
 package com.example.recipeebook;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.widget.CheckBox;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.textfield.TextInputEditText;
 
 public class LoginActivity extends AppCompatActivity {
     TextInputEditText etEmail, etPassword;
+    CheckBox cbRemember;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -16,10 +19,17 @@ public class LoginActivity extends AppCompatActivity {
 
         etEmail = findViewById(R.id.etEmail);
         etPassword = findViewById(R.id.etPassword);
+        cbRemember = findViewById(R.id.cbRemember);
+
+        SharedPreferences prefs = getSharedPreferences("app_prefs", MODE_PRIVATE);
+        if (prefs.getBoolean("remember", false)) {
+            etEmail.setText(prefs.getString("saved_email", ""));
+            cbRemember.setChecked(true);
+        }
 
         findViewById(R.id.btnLogin).setOnClickListener(v -> {
-            String email = etEmail.getText().toString().trim();
-            String pass = etPassword.getText().toString();
+            String email = String.valueOf(etEmail.getText()).trim();
+            String pass = String.valueOf(etPassword.getText());
 
             if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
                 etEmail.setError("Enter a valid email");
@@ -30,6 +40,10 @@ public class LoginActivity extends AppCompatActivity {
                 return;
             }
             if (email.equalsIgnoreCase(Session.email) && pass.equals(Session.password)) {
+                SharedPreferences.Editor ed = prefs.edit();
+                ed.putBoolean("remember", cbRemember.isChecked());
+                ed.putString("saved_email", cbRemember.isChecked() ? email : "");
+                ed.apply();
                 startActivity(new Intent(this, DashboardActivity.class));
                 finish();
             } else {
